@@ -1,0 +1,44 @@
+{
+  "name": "API_Consumption",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4.2.0",
+    "@sap-cloud-sdk/core": "^1.54.2",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^9",
+    "dotenv": "^17.2.3",
+    "express": "^4",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "sap_s4_CE_CUSTOMERRETURN_0001_v1": {
+        "kind": "odata",
+        "model": "srv/external/sap-s4-CE_CUSTOMERRETURN_0001-v1"
+      },
+      "CUSTOMERRETURN": {
+        "kind": "odata-v4",
+        "model": "srv/external/CUSTOMERRETURN",
+        "credentials": {
+          "destination": "S4_COM_0157",
+          "path": "/sap/opu/odata4/sap/api_customerreturn/srvd_a2x/sap/customerreturn/0001/"
+        }
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "connectivity": true,
+      "destinations": true
+    }
+  }
+}
