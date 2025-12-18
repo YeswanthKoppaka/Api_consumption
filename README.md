@@ -41,3 +41,5 @@ step-6: cds add mta,xsuaa, destination,connectivity.
 step-7: bind the destination.
 
 step-8: add app router and deploy.
+
+step-9: after deployment you will find 2 applications in dev space API_Consumption-srv i.e backend and API_Consumption when accessed asks for credentials and gives data bcz of approuter.
